@@ -1,14 +1,27 @@
+// alert("index is conected")
+function loadCategories() {
+  // fetch the data
+  fetch("https://openapi.programming-hero.com/api/phero-tube/categories")
+    //   convert promise to json
+    .then((res) => res.json())
+    // send data to displayCategories function
+    .then((data) => displayCategories(data.categories));
+}
+function displayCategories(categories) {
+  // console.log(categories);
+  // get the container
+  const categoryContainer = document.getElementById("category-container");
+  // loop operation on array of objects
+  for (let cat of categories) {
+    // console.log(category);
+    //    create element
+    const categoryDiv = document.createElement("div");
+    categoryDiv.innerHTML = ` <button class="btn btn-sm hover:bg-red-700 hover:text-white">${cat.category}</button>
+`;
+// append the element
+    categoryContainer.appendChild(categoryDiv);
+  }
 
-
-// <!DOCTYPE html>
-// <html lang="en">
-// <head>
-//     <meta charset="UTF-8" />
-//     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-//     <title>ph-tube</title>
-//     cc
-// </head>
-// <body>
-//     <h1>hello</h1>
-// </body>
-// </html>
+  
+}
+loadCategories();
