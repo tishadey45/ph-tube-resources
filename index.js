@@ -15,6 +15,15 @@ function loadVideos() {
     .then((data) => displayVideos(data.videos));
 }
 
+const loadCategoryVideos =(category_id) =>{
+    // console.log(category_id);
+    const url = `https://openapi.programming-hero.com/api/phero-tube/category/${category_id}`
+    // console.log(url);
+    fetch(url)
+    .then((res)=> res.json())
+    .then((data)=> displayVideos(data.category));
+}
+
 function displayCategories(categories) {
   // console.log(categories);
   // get the container
@@ -24,7 +33,7 @@ function displayCategories(categories) {
     // console.log(category);
     //    create element
     const categoryDiv = document.createElement("div");
-    categoryDiv.innerHTML = ` <button class="btn btn-sm hover:bg-red-700 hover:text-white">${cat.category}</button>
+    categoryDiv.innerHTML = ` <button onclick="loadCategoryVideos(${cat.category_id})" class="btn btn-sm hover:bg-red-700 hover:text-white">${cat.category}</button>
 `;
     // append the element
     categoryContainer.appendChild(categoryDiv);
@@ -33,6 +42,7 @@ function displayCategories(categories) {
 const displayVideos = (videos) => {
   // console.log(videos);
   const videoContainer = document.getElementById("video-container");
+  videoContainer.innerHTML = "";
   videos.forEach((video) => {
     console.log(video);
 
@@ -40,7 +50,7 @@ const displayVideos = (videos) => {
     videoCard.innerHTML = `
          <div class="card bg-base-100">
   <figure class="relative">
-    <img class="w-full h-[150px] object-cover" src= "${video.thumbnail}"
+    <img class="w-full h-37.5 object-cover" src= "${video.thumbnail}"
       alt="Shoes" />
       <span class="absolute bottom-2 right-2 bg-black text-white text-sm px-3 rounded">3hrs 56 min ago</span>
   </figure>
@@ -67,4 +77,4 @@ const displayVideos = (videos) => {
 };
 
 loadCategories();
-loadVideos();
+// loadVideos();
